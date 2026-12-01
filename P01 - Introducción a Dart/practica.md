@@ -9,8 +9,11 @@
 
 ## 2. Desarrollo: Tutorial *Dart Getting Started*
 
-### Lección 1: [Título]
-* *(Pendiente)*
+### Lección 1: Configuración, proyecto CLI y primer programa
+* **SDK:** Verificar versión con `dart --version`. Dart SDK version: 3.13.2 (stable) (Tue Aug 25 01:01:12 2026 -0700) on "windows_x64"
+* **Proyecto:** Crear carpeta y proyecto consola con `mkdir dartpedia && cd dartpedia && dart create cli`.
+* **Ejecución:** Entrar en `cli` y ejecutar `dart run` (`Hello world: 42!`).
+* **Modificación:** En `bin/cli.dart` (punto de entrada en apps CLI, a diferencia de `lib/main.dart` en Flutter), eliminar el `import` inicial y cambiar `print(...)` por `print('Hello, Dart!');`. Volver a ejecutar `dart run`.
 
 ### Lección 2: [Título]
 * *(Pendiente)*

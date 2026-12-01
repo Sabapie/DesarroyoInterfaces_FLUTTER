@@ -15,8 +15,11 @@
 * **Ejecución:** Entrar en `cli` y ejecutar `dart run` (`Hello world: 42!`).
 * **Modificación:** En `bin/cli.dart` (punto de entrada en apps CLI, a diferencia de `lib/main.dart` en Flutter), eliminar el `import` inicial y cambiar `print(...)` por `print('Hello, Dart!');`. Volver a ejecutar `dart run`.
 
-### Lección 2: [Título]
-* *(Pendiente)*
+### Lección 2: Comandos `help`, `version` y `search`
+* **Variables y control de flujo:** `const` (valor fijo en compilación) vs `final` (asignación única en ejecución). Interpolación de cadenas con `$version`. Control con `if`/`else if` (`arguments.isEmpty`, `arguments.first`, `printUsage()`).
+* **Null safety y listas:** Tipo nullable `List<String>?`. Extraer argumentos posteriores con `arguments.sublist(1)` y operador ternario (`? :`).
+* **Entrada por consola (`dart:io`):** `stdin.readLineSync() ?? ''` (operador *null-coalescing* `??` para evitar nulos) y `arguments.join(' ')` para unir palabras en el título del artículo.
+* **Pruebas:** `dart bin/cli.dart version`, `help`, `search Dart Programming` y `search` (pidiendo texto por consola).
 
 ### Lección 3: [Título]
 * *(Pendiente)*

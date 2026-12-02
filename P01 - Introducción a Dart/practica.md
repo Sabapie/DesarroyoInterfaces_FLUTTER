@@ -27,8 +27,11 @@
 * **Validación y comando `wikipedia`:** Marcar `searchWikipedia` como `async`, salir con `return` si la entrada de `stdin` es `null` o vacía, llamar a `await getWikipediaArticle(...)` y cambiar el comando en `main` de `search` a `wikipedia`.
 * **Pruebas:** `dart run bin/cli.dart wikipedia "Dart_(programming_language)"` y `dart run bin/cli.dart wikipedia`.
 
-### Lección 4: [Título]
-* *(Pendiente)*
+### Lección 4: Crear paquete local `command_runner` y refactorizar `cli`
+* **Paquete local:** En `/dartpedia`, crear con `dart create -t package command_runner`.
+* **Clase `CommandRunner`:** Exponer `src/command_runner_base.dart` desde `lib/command_runner.dart` (`library;` + `export`). Implementar `CommandRunner` con `Future<void> run(List<String> input) async`. Actualizar `example/command_runner_example.dart` y borrar `test/command_runner_test.dart`.
+* **Dependencia local:** En `cli/pubspec.yaml`, añadir `publish_to: none` y en `dependencies` incluir `command_runner` con `path: ../command_runner`. Ejecutar `dart pub get` en `cli`.
+* **Refactorización:** En `cli/bin/cli.dart`, marcar `main` como `async`, instanciar `CommandRunner()`, ejecutar `await runner.run(arguments)` y eliminar la lógica antigua (`printUsage`, `searchWikipedia`, `getWikipediaArticle`). Probar con `dart run bin/cli.dart wikipedia Computer_programming`.
 
 ### Lección 5: [Título]
 * *(Pendiente)*

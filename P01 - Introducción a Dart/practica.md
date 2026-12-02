@@ -33,8 +33,11 @@
 * **Dependencia local:** En `cli/pubspec.yaml`, añadir `publish_to: none` y en `dependencies` incluir `command_runner` con `path: ../command_runner`. Ejecutar `dart pub get` en `cli`.
 * **Refactorización:** En `cli/bin/cli.dart`, marcar `main` como `async`, instanciar `CommandRunner()`, ejecutar `await runner.run(arguments)` y eliminar la lógica antigua (`printUsage`, `searchWikipedia`, `getWikipediaArticle`). Probar con `dart run bin/cli.dart wikipedia Computer_programming`.
 
-### Lección 5: [Título]
-* *(Pendiente)*
+### Lección 5: Modelos de opciones y resultados de argumentos (`Option`, `ArgResults`)
+* **Enum `OptionType`:** En `command_runner/lib/src/arguments.dart`, define `enum OptionType { flag, option }` para distinguir *flags* booleanos de opciones con valor.
+* **Clase `Option`:** Campos `final` (`name`, `type`, y opcionales `help`, `abbr`, `defaultValue`, `valueHelp`), constructor con parámetros nombrados (`required this.type`) y *getter* `usage` que formatea la ayuda con o sin abreviatura (`abbr`).
+* **Clase `ArgResults`:** Guarda `command`, `commandArg` y el mapa `options` (`Map<Option, Object?>`), con métodos `flag(...)` (usando `.where(...)` y cast `as bool`), `hasOption(...)` (`.any(...)`) y `getOption(...)` que devuelve un *record* con nombre `({Option option, Object? input})`.
+* **Exportación y prueba:** Exportar `src/arguments.dart` en `lib/command_runner.dart` y probar instanciando `Option` en `cli/bin/cli.dart` con `dart run bin/cli.dart`.
 
 ### Lección 6: [Título]
 * *(Pendiente)*

@@ -56,8 +56,10 @@
 * **Extensión `TextRenderUtils`:** Añade *getters* de color (`errorText`, `instructionText`, `titleText`) y `splitLinesByLength(int length)` con `StringBuffer` sobre `String`.
 * **Exportación y ejemplo:** Exportar `src/console.dart` en `lib/command_runner.dart`. Implementar `PrettyEcho` (`echo`) en `example/command_runner_example.dart` (usando `switch` con `i % 3` y lanzando `ArgumentException` si falta argumento) y probar con `dart run example/command_runner_example.dart echo "hello world goodbye"`.
 
-### Lección 9: [Título]
-* *(Pendiente)*
+### Lección 9: Ayuda detallada en `HelpCommand` y *callback* `onOutput`
+* **`HelpCommand` mejorado:** En `command_runner/lib/src/help_command.dart`, usar `StringBuffer` en `run` para soportar flag `verbose` y opción `command` (con desestructuración de *record* `var (:option, :input)` y `ArgumentException` si no existe). Añadir `_renderCommandVerbose` con colores (`titleText`, `instructionText`), detalles del argumento y opciones.
+* ***Callback* `onOutput`:** En `command_runner_base.dart`, añadir `FutureOr<void> Function(String)? onOutput` al constructor y a `run` (usando `await onOutput!(...)` o `print` por defecto).
+* **Uso y prueba:** Pasar `onOutput` con `await write(output)` en `cli/bin/cli.dart` y probar con `dart run bin/cli.dart help --verbose`.
 
 ### Lección 10: [Título]
 * *(Pendiente)*

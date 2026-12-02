@@ -51,8 +51,10 @@
 * **`onError` y `try`/`catch`:** En `CommandRunner`, añadir callback opcional `onError` y envolver `run` en `try`/`on Exception catch` usando `rethrow` si no hay `onError` (para conservar el *stack trace*).
 * **Uso y prueba:** Pasar `onError` en `cli/bin/cli.dart` (relanzar `Error`, imprimir `Exception`) y probar con `dart run bin/cli.dart invalid_command`.
 
-### Lección 8: [Título]
-* *(Pendiente)*
+### Lección 8: Colores ANSI, *enhanced enum* y extensión sobre `String`
+* **Salida retardada y *enhanced enum*:** En `command_runner/lib/src/console.dart`, `write` imprime línea a línea con retardo (`Future.delayed` + `stdout.write`). `ConsoleColor` usa RGB (`r`, `g`, `b`), constructor `const` y códigos ANSI (`enableForeground`, `enableBackground`, `reset`, `applyForeground`, `applyBackground`).
+* **Extensión `TextRenderUtils`:** Añade *getters* de color (`errorText`, `instructionText`, `titleText`) y `splitLinesByLength(int length)` con `StringBuffer` sobre `String`.
+* **Exportación y ejemplo:** Exportar `src/console.dart` en `lib/command_runner.dart`. Implementar `PrettyEcho` (`echo`) en `example/command_runner_example.dart` (usando `switch` con `i % 3` y lanzando `ArgumentException` si falta argumento) y probar con `dart run example/command_runner_example.dart echo "hello world goodbye"`.
 
 ### Lección 9: [Título]
 * *(Pendiente)*

@@ -45,8 +45,11 @@
 * **`CommandRunner` y `HelpCommand`:** `CommandRunner` (`src/command_runner_base.dart`) gestiona comandos (`addCommand`, `parse`, `run` con `!` tras comprobar `!= null` y *getter* `usage`). `HelpCommand` (`src/help_command.dart`) extiende `Command`, añade *flag* `verbose` y opción `command`, y construye la ayuda recorriendo `runner.commands`. Exportar todo en `lib/command_runner.dart`.
 * **Uso en `cli/bin/cli.dart`:** Registrar `HelpCommand()` con cascada (`..addCommand(...)`) y ejecutar `run(arguments)`. Probar con `dart run bin/cli.dart help` (pasando siempre un argumento en este punto).
 
-### Lección 7: [Título]
-* *(Pendiente)*
+### Lección 7: Manejo de errores y `ArgumentException`
+* **Excepción personalizada:** Crear `command_runner/lib/src/exceptions.dart` con `ArgumentException` extendiendo `FormatException` (campos `command` y `argumentName`) y exportarlo en `lib/command_runner.dart`.
+* **Validación en `parse`:** Lanzar `ArgumentException` ante comandos desconocidos, múltiples comandos, opciones desconocidas (`firstWhere` + `orElse`), opciones sin valor (o seguidas de `-`) y más de un argumento posicional. Auxiliar `_removeDash` para quitar `-`/`--`.
+* **`onError` y `try`/`catch`:** En `CommandRunner`, añadir callback opcional `onError` y envolver `run` en `try`/`on Exception catch` usando `rethrow` si no hay `onError` (para conservar el *stack trace*).
+* **Uso y prueba:** Pasar `onError` en `cli/bin/cli.dart` (relanzar `Error`, imprimir `Exception`) y probar con `dart run bin/cli.dart invalid_command`.
 
 ### Lección 8: [Título]
 * *(Pendiente)*

@@ -39,8 +39,11 @@
 * **Clase `ArgResults`:** Guarda `command`, `commandArg` y el mapa `options` (`Map<Option, Object?>`), con métodos `flag(...)` (usando `.where(...)` y cast `as bool`), `hasOption(...)` (`.any(...)`) y `getOption(...)` que devuelve un *record* con nombre `({Option option, Object? input})`.
 * **Exportación y prueba:** Exportar `src/arguments.dart` en `lib/command_runner.dart` y probar instanciando `Option` en `cli/bin/cli.dart` con `dart run bin/cli.dart`.
 
-### Lección 6: [Título]
-* *(Pendiente)*
+### Lección 6: Jerarquía `CliElement`/`Command`, `CommandRunner` y `HelpCommand`
+* **Clase abstracta `CliElement` y `Option`:** En `command_runner/lib/src/arguments.dart`, `CliElement` define contrato común (`name`, `help`, `defaultValue`, `valueHelp`, `usage`). `Option` extiende `CliElement` con `@override`.
+* **Clase abstracta `Command` y `ArgResults`:** `Command` extiende `CliElement`, expone `options` (`UnmodifiableSetView<Option>`), permite registrar con `addFlag` y `addOption`, declara `FutureOr<Object?> run(ArgResults args)` y tiene `late CommandRunner runner`. `ArgResults.command` pasa de `String?` a `Command?`.
+* **`CommandRunner` y `HelpCommand`:** `CommandRunner` (`src/command_runner_base.dart`) gestiona comandos (`addCommand`, `parse`, `run` con `!` tras comprobar `!= null` y *getter* `usage`). `HelpCommand` (`src/help_command.dart`) extiende `Command`, añade *flag* `verbose` y opción `command`, y construye la ayuda recorriendo `runner.commands`. Exportar todo en `lib/command_runner.dart`.
+* **Uso en `cli/bin/cli.dart`:** Registrar `HelpCommand()` con cascada (`..addCommand(...)`) y ejecutar `run(arguments)`. Probar con `dart run bin/cli.dart help` (pasando siempre un argumento en este punto).
 
 ### Lección 7: [Título]
 * *(Pendiente)*

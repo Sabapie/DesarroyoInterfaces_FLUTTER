@@ -21,8 +21,11 @@
 * **Entrada por consola (`dart:io`):** `stdin.readLineSync() ?? ''` (operador *null-coalescing* `??` para evitar nulos) y `arguments.join(' ')` para unir palabras en el título del artículo.
 * **Pruebas:** `dart bin/cli.dart version`, `help`, `search Dart Programming` y `search` (pidiendo texto por consola).
 
-### Lección 3: [Título]
-* *(Pendiente)*
+### Lección 3: Peticiones HTTP y programación asíncrona
+* **Dependencia:** Añadir `http: ^1.4.0` en `pubspec.yaml` y ejecutar `dart pub get`. Importar con `import 'package:http/http.dart' as http;`.
+* **Asíncronía (`Future`, `async`/`await`):** `Future<String> getWikipediaArticle(String articleTitle) async` construye la URL con `Uri.https('en.wikipedia.org', '/api/rest_v1/page/summary/$articleTitle')`, espera `await http.get(url)` y devuelve `response.body` si `statusCode == 200` (o un mensaje de error si falla).
+* **Validación y comando `wikipedia`:** Marcar `searchWikipedia` como `async`, salir con `return` si la entrada de `stdin` es `null` o vacía, llamar a `await getWikipediaArticle(...)` y cambiar el comando en `main` de `search` a `wikipedia`.
+* **Pruebas:** `dart run bin/cli.dart wikipedia "Dart_(programming_language)"` y `dart run bin/cli.dart wikipedia`.
 
 ### Lección 4: [Título]
 * *(Pendiente)*

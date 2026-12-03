@@ -61,8 +61,9 @@
 * ***Callback* `onOutput`:** En `command_runner_base.dart`, añadir `FutureOr<void> Function(String)? onOutput` al constructor y a `run` (usando `await onOutput!(...)` o `print` por defecto).
 * **Uso y prueba:** Pasar `onOutput` con `await write(output)` en `cli/bin/cli.dart` y probar con `dart run bin/cli.dart help --verbose`.
 
-### Lección 10: [Título]
-* *(Pendiente)*
+### Lección 10: *Workspace* multi-paquete, JSON y modelos de datos (`wikipedia`)
+* **Paquete y *workspace*:** Crear `wikipedia` con `dart create wikipedia` y borrar `wikipedia/bin`. Configurar *workspace* en la raíz (`pubspec.yaml` con `workspace:` y `name: _`) y añadir `resolution: workspace` en `cli`, `command_runner` y `wikipedia`. Ejecutar `dart pub get` en la raíz.
+* **JSON y *pattern matching*:** `jsonDecode` convierte JSON a mapas o listas; se transforman en modelos tipados con constructores `factory ...fromJson` y *pattern matching* (`switch` con casos para `description` opcional en `Summary`, `if case` en `TitlesSet`, desestructuración de `MapEntry` y `toJson`/`listFromJson` en `Article`, y *list pattern* con comodín `_` en `SearchResults` / `SearchResult`).
 
 ### Lección 11: [Título]
 * *(Pendiente)*

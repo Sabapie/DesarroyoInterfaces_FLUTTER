@@ -16,6 +16,11 @@
 * En `MyHomePage`, elimina el texto superior, centra la `Column` vertical y horizontalmente (`Center` + `MainAxisAlignment.center`), y coloca un `SizedBox(height: 10)` entre `BigCard` y el botón `'Next'`.
 
 ## Agregar funcionalidad
-## Agregar favoritos
 * En `MyAppState`, añade la lista `var favorites = <WordPair>[]` y el método `toggleFavorite()`, que agrega o quita `current` según ya esté en la lista y llama a `notifyListeners()`.
 * En `MyHomePage.build`, elige el ícono (`Icons.favorite` si `pair` está en `favorites`, o `Icons.favorite_border` si no) y agrupa en un `Row` centrado (`mainAxisSize: MainAxisSize.min`) un `ElevatedButton.icon` (`'Like'` que ejecuta `appState.toggleFavorite()`), un `SizedBox(width: 10)` y el botón `'Next'`.
+ 
+## Riel de navegación
+* Extrae el contenido actual de inicio (sin su `Scaffold`) a un `StatelessWidget` llamado `GeneratorPage` y convierte `MyHomePage` en un `StatefulWidget` con `var selectedIndex = 0` en `_MyHomePageState`.
+* En `_MyHomePageState.build`, elige `Widget page` con un `switch (selectedIndex)` (`0` -> `GeneratorPage()`, `1` -> `Placeholder()`, y por defecto `UnimplementedError('no widget for $selectedIndex')`).
+* Devuelve un `LayoutBuilder` con un `Scaffold` cuyo `body` sea una `Row` con un `SafeArea` y un `NavigationRail` (`extended: constraints.maxWidth >= 600`, destinos `'Home'` y `'Favorites'`, `selectedIndex: selectedIndex` y `onDestinationSelected` actualizando `selectedIndex` con `setState`), junto a un `Container` `Expanded` con color `Theme.of(context).colorScheme.primaryContainer` que muestre `page`.
+

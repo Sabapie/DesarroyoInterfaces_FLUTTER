@@ -14,3 +14,8 @@
 ## Darle estilo
 * Extrae la visualización de la palabra a un `StatelessWidget` llamado `BigCard` (recibe `pair`). Dentro, usa `Theme.of(context)` para crear un `Card` con color primario (`colorScheme.primary`), `Padding` de `20` y el texto estilizado con `displayMedium` en color `onPrimary` (incluyendo `semanticsLabel`).
 * En `MyHomePage`, elimina el texto superior, centra la `Column` vertical y horizontalmente (`Center` + `MainAxisAlignment.center`), y coloca un `SizedBox(height: 10)` entre `BigCard` y el botón `'Next'`.
+
+## Agregar funcionalidad
+## Agregar favoritos
+* En `MyAppState`, añade la lista `var favorites = <WordPair>[]` y el método `toggleFavorite()`, que agrega o quita `current` según ya esté en la lista y llama a `notifyListeners()`.
+* En `MyHomePage.build`, elige el ícono (`Icons.favorite` si `pair` está en `favorites`, o `Icons.favorite_border` si no) y agrupa en un `Row` centrado (`mainAxisSize: MainAxisSize.min`) un `ElevatedButton.icon` (`'Like'` que ejecuta `appState.toggleFavorite()`), un `SizedBox(width: 10)` y el botón `'Next'`.

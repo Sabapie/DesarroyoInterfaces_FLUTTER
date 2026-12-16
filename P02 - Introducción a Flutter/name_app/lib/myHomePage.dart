@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:name_app/bigCard.dart';
+import 'package:name_app/favoritespage.dart';
 import 'package:name_app/myAppState.dart';
 import 'package:provider/provider.dart';
 
@@ -9,7 +10,6 @@ class MyHomePage extends StatefulWidget {
   @override
   State<MyHomePage> createState() => _MyHomePageState();
 }
-    
 
 class _MyHomePageState extends State<MyHomePage> {
   var selectedIndex = 0;
@@ -21,7 +21,7 @@ class _MyHomePageState extends State<MyHomePage> {
       case 0:
         page = GeneratorPage();
       case 1:
-        page = Placeholder();
+        page = FavoritesPage();
       default:
         throw UnimplementedError('no widget for $selectedIndex');
     }
@@ -63,13 +63,12 @@ class _MyHomePageState extends State<MyHomePage> {
         );
       },
     );
-    
   }
 
   Widget GeneratorPage() {
     var appState = context.watch<MyAppState>();
     var pair = appState.current;
-    var icon;
+    IconData icon;
 
     if (appState.favorites.contains(pair)) {
       icon = Icons.favorite;
@@ -78,32 +77,32 @@ class _MyHomePageState extends State<MyHomePage> {
     }
 
     return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            BigCard(pair: pair),
-            SizedBox(height: 10),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ElevatedButton.icon(
-                  onPressed: () {
-                    appState.toggleFavorite();
-                  },
-                  icon: Icon(icon),
-                  label: Text('Like'),
-                ),
-                SizedBox(width: 10),
-                ElevatedButton(
-                  onPressed: () {
-                    appState.getNext();
-                  },
-                  child: Text('Next'),
-                ),
-              ],
-            ),
-          ],
-        ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          BigCard(pair: pair),
+          SizedBox(height: 10),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ElevatedButton.icon(
+                onPressed: () {
+                  appState.toggleFavorite();
+                },
+                icon: Icon(icon),
+                label: Text('Like'),
+              ),
+              SizedBox(width: 10),
+              ElevatedButton(
+                onPressed: () {
+                  appState.getNext();
+                },
+                child: Text('Next'),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

@@ -24,3 +24,7 @@
 * En `_MyHomePageState.build`, elige `Widget page` con un `switch (selectedIndex)` (`0` -> `GeneratorPage()`, `1` -> `Placeholder()`, y por defecto `UnimplementedError('no widget for $selectedIndex')`).
 * Devuelve un `LayoutBuilder` con un `Scaffold` cuyo `body` sea una `Row` con un `SafeArea` y un `NavigationRail` (`extended: constraints.maxWidth >= 600`, destinos `'Home'` y `'Favorites'`, `selectedIndex: selectedIndex` y `onDestinationSelected` actualizando `selectedIndex` con `setState`), junto a un `Container` `Expanded` con color `Theme.of(context).colorScheme.primaryContainer` que muestre `page`.
 
+## Página de favoritos
+* Crea el `StatelessWidget` `FavoritesPage` escuchando `MyAppState`: si `appState.favorites.isEmpty`, muestra `Center` con `Text('No favorites yet.')`; si no, devuelve un `ListView` con un `Padding(EdgeInsets.all(20))` (`Text('You have ${appState.favorites.length} favorites:')`) y un `ListTile` (`leading: Icon(Icons.favorite)`, `title: Text(pair.asLowerCase)`) por cada `pair` en `appState.favorites`.
+* En `_MyHomePageState`, cambia `case 1` del `switch (selectedIndex)` para mostrar `FavoritesPage()` en lugar de `Placeholder()`.
+

@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:name_app/bigCard.dart';
 import 'package:name_app/favoritespage.dart';
@@ -76,7 +77,21 @@ class _MyHomePageState extends State<MyHomePage> {
       icon = Icons.favorite_border;
     }
 
-    return Center(
+    return Focus(
+                autofocus: true,
+                onKeyEvent: (node, event) {
+                  if (event is KeyDownEvent &&
+                      event.logicalKey == LogicalKeyboardKey.space) {
+                    // Acción al pulsar Enter
+                    appState.toggleFavorite();
+                    
+                  }
+                  
+                  appState.getNext();
+                  return KeyEventResult.ignored;
+                  
+                },
+    child: Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -85,6 +100,7 @@ class _MyHomePageState extends State<MyHomePage> {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
+            
               ElevatedButton.icon(
                 onPressed: () {
                   appState.toggleFavorite();
@@ -103,6 +119,7 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
         ],
       ),
+    ),
     );
   }
 }

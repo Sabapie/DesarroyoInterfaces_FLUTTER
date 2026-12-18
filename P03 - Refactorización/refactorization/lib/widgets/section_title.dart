@@ -5,12 +5,14 @@ class SectionTitle extends StatelessWidget {
     super.key,
     required this.changeIndex,
     required this.currentIndex,
+    required this.productos,
+    required this.productosFav,
   });
 
   final VoidCallback changeIndex;
   final int currentIndex;
-
-
+  final dynamic productos;
+  final dynamic productosFav;
 
   @override
   Widget build(BuildContext context) {
@@ -31,24 +33,30 @@ class SectionTitle extends StatelessWidget {
   }
 
   Widget sectionInfo() {
-
-    switch(currentIndex){
-    case 1:
-      return TextButton(
-        onPressed: () => changeIndex,
-        child: const Text(
-          'Ver todos',
-          style: TextStyle(color: Color(0xFF5146D8), fontWeight: FontWeight.w600),
-        ),
-      );
-    default:
-      return Text(
-                  '${products.length} productos',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: Color(0xFF858397),
-                  ),
-                ),
+    switch (currentIndex) {
+      case 0:
+        return TextButton(
+          onPressed: () => changeIndex,
+          child: const Text(
+            'Ver todos',
+            style: TextStyle(
+              color: Color(0xFF5146D8),
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        );
+      case 1:
+        return Text(
+          '${productos.length} productos',
+          style: const TextStyle(fontSize: 12, color: Color(0xFF858397)),
+        );
+      case 2:
+        return Text(
+          '${productosFav.length} productos',
+          style: const TextStyle(fontSize: 12, color: Color(0xFF858397)),
+        );
+      default:
+        return SizedBox();
     }
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:refactorization/models/product.dart';
 
 class SampleProducts {
     final List<Map<String, dynamic>> products = [
@@ -40,4 +41,11 @@ class SampleProducts {
     },
   ];
   
+  List<Product> getProducts() => products.map((product) {
+    return Product.fromJson(product);
+  }).toList();
+
+  List<Product> getFavoriteProducts(Set<int> favoriteIds) =>
+      getProducts().where((product) => favoriteIds.contains(product.id)).toList();
+
 }

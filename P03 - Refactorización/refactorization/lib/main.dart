@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:refactorization/data/sample_products.dart';
+import 'package:refactorization/models/product.dart';
 import 'package:refactorization/widgets/section_title.dart';
 
 void main() {
@@ -15,9 +17,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF5146D8),
-        ),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF5146D8)),
         scaffoldBackgroundColor: const Color(0xFFF5F5FA),
       ),
       home: const StoreApp(),
@@ -55,11 +55,10 @@ class _StoreAppState extends State<StoreApp> {
     String pageTitle;
     Widget pageContent;
 
-    final favoriteProducts = products
-        .where((product) => favoriteIds.contains(product['id']))
-        .toList();
-
-
+    final List<Product> favoriteProducts = SampleProducts().getFavoriteProducts(
+      favoriteIds,
+    );
+    final List<Product> products = SampleProducts().getProducts();
 
     // Navegación sencilla: se selecciona el contenido según currentIndex.
     switch (currentIndex) {
@@ -138,14 +137,17 @@ class _StoreAppState extends State<StoreApp> {
             // Encabezado de sección.
             SectionTitle(
               currentIndex: currentIndex,
-              changeIndex: () => setState(() => currentIndex = 1),
+              changeIndex: () => setState(() => currentIndex = 1), 
+              productos: products, 
+              productosFav: favoriteProducts,
+              
             ),
 
             const SizedBox(height: 8),
 
             // Tarjetas de productos destacados.
             ...products.take(2).map((product) {
-              final isFavorite = favoriteIds.contains(product['id']);
+              final isFavorite = favoriteIds.contains(product.id);
 
               return Card(
                 color: Colors.white,
@@ -161,17 +163,17 @@ class _StoreAppState extends State<StoreApp> {
                     width: 58,
                     height: 58,
                     decoration: BoxDecoration(
-                      color: product['color'] as Color,
+                      color: product.color,
                       borderRadius: BorderRadius.circular(15),
                     ),
                     child: Icon(
-                      product['icon'] as IconData,
+                      product.icon,
                       size: 29,
                       color: const Color(0xFF373452),
                     ),
                   ),
                   title: Text(
-                    product['name'] as String,
+                    product.name,
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
@@ -179,7 +181,7 @@ class _StoreAppState extends State<StoreApp> {
                     ),
                   ),
                   subtitle: Text(
-                    '${product['category']} · ${product['description']}\n€${(product['price'] as double).toStringAsFixed(2)}',
+                    '${product.category} · ${product.description}\n€${(product.price).toStringAsFixed(2)}',
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -189,7 +191,7 @@ class _StoreAppState extends State<StoreApp> {
                     ),
                   ),
                   trailing: IconButton(
-                    onPressed: () => toggleFavorite(product['id'] as int),
+                    onPressed: () => toggleFavorite(product.id),
                     icon: Icon(
                       isFavorite
                           ? Icons.favorite_rounded
@@ -252,14 +254,17 @@ class _StoreAppState extends State<StoreApp> {
             // Encabezado de sección.
             SectionTitle(
               currentIndex: currentIndex,
-              changeIndex: () => setState(() => currentIndex = 1),
+              changeIndex: () => setState(() => currentIndex = 1), 
+              productos: products, 
+              productosFav: favoriteProducts,
             ),
+
 
             const SizedBox(height: 10),
 
             // Tarjetas de todos los productos.
             ...products.map((product) {
-              final isFavorite = favoriteIds.contains(product['id']);
+              final isFavorite = favoriteIds.contains(product.id);
 
               return Card(
                 color: Colors.white,
@@ -275,17 +280,17 @@ class _StoreAppState extends State<StoreApp> {
                     width: 58,
                     height: 58,
                     decoration: BoxDecoration(
-                      color: product['color'] as Color,
+                      color: product.color,
                       borderRadius: BorderRadius.circular(15),
                     ),
                     child: Icon(
-                      product['icon'] as IconData,
+                      product.icon,
                       size: 29,
                       color: const Color(0xFF373452),
                     ),
                   ),
                   title: Text(
-                    product['name'] as String,
+                    product.name,
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
@@ -293,7 +298,7 @@ class _StoreAppState extends State<StoreApp> {
                     ),
                   ),
                   subtitle: Text(
-                    '${product['category']} · ${product['description']}\n€${(product['price'] as double).toStringAsFixed(2)}',
+                    '${product.category} · ${product.description}\n€${(product.price).toStringAsFixed(2)}',
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -303,7 +308,7 @@ class _StoreAppState extends State<StoreApp> {
                     ),
                   ),
                   trailing: IconButton(
-                    onPressed: () => toggleFavorite(product['id'] as int),
+                    onPressed: () => toggleFavorite(product.id),
                     icon: Icon(
                       isFavorite
                           ? Icons.favorite_rounded
@@ -396,18 +401,19 @@ class _StoreAppState extends State<StoreApp> {
                 ),
               )
             else ...[
-              
-            // Encabezado de sección.
+              // Encabezado de sección.
             SectionTitle(
               currentIndex: currentIndex,
-              changeIndex: () => setState(() => currentIndex = 1),
+              changeIndex: () => setState(() => currentIndex = 1), 
+              productos: products, 
+              productosFav: favoriteProducts, 
             ),
 
               const SizedBox(height: 10),
 
               // Tarjetas de los productos favoritos.
               ...favoriteProducts.map((product) {
-                final isFavorite = favoriteIds.contains(product['id']);
+                final isFavorite = favoriteIds.contains(product.id);
 
                 return Card(
                   color: Colors.white,
@@ -423,17 +429,17 @@ class _StoreAppState extends State<StoreApp> {
                       width: 58,
                       height: 58,
                       decoration: BoxDecoration(
-                        color: product['color'] as Color,
+                        color: product.color,
                         borderRadius: BorderRadius.circular(15),
                       ),
                       child: Icon(
-                        product['icon'] as IconData,
+                        product.icon,
                         size: 29,
                         color: const Color(0xFF373452),
                       ),
                     ),
                     title: Text(
-                      product['name'] as String,
+                      product.name,
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
@@ -441,7 +447,7 @@ class _StoreAppState extends State<StoreApp> {
                       ),
                     ),
                     subtitle: Text(
-                      '${product['category']} · ${product['description']}\n€${(product['price'] as double).toStringAsFixed(2)}',
+                      '${product.category} · ${product.description}\n€${(product.price).toStringAsFixed(2)}',
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
@@ -451,7 +457,7 @@ class _StoreAppState extends State<StoreApp> {
                       ),
                     ),
                     trailing: IconButton(
-                      onPressed: () => toggleFavorite(product['id'] as int),
+                      onPressed: () => toggleFavorite(product.id),
                       icon: Icon(
                         isFavorite
                             ? Icons.favorite_rounded
@@ -520,4 +526,3 @@ class _StoreAppState extends State<StoreApp> {
     );
   }
 }
-

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:refactorization/data/sample_products.dart';
 import 'package:refactorization/models/product.dart';
-import 'package:refactorization/widgets/product_card.dart';
+import 'package:refactorization/screens/favorites_screen.dart';
+import 'package:refactorization/screens/home_screen.dart';
+import 'package:refactorization/screens/products_screen.dart';
 import 'package:refactorization/widgets/section_title.dart';
 
 void main() {
@@ -34,255 +36,56 @@ class StoreApp extends StatefulWidget {
 }
 
 class _StoreAppState extends State<StoreApp> {
+  final List<Product> products = SampleProducts().getProducts();
+  final Set<int> favoriteIds = {2};
   int currentIndex = 0;
 
-  // Datos de los productos: todavía no se utiliza una clase Product.
-
-  // Se inicia con un favorito para que la pantalla tenga contenido visible.
-  final Set<int> favoriteIds = {2};
+  void changeScreen(int index) {
+    setState(() {
+      currentIndex = index;
+    });
+  }
 
   void toggleFavorite(int productId) {
     setState(() {
-      if (favoriteIds.contains(productId)) {
+      if (!favoriteIds.add(productId)) {
         favoriteIds.remove(productId);
-      } else {
-        favoriteIds.add(productId);
       }
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    String pageTitle;
-    Widget pageContent;
+    final favoriteProducts = products
+        .where((product) => favoriteIds.contains(product.id))
+        .toList();
 
-    final List<Product> favoriteProducts = SampleProducts().getFavoriteProducts(
-      favoriteIds,
-    );
-    final List<Product> products = SampleProducts().getProducts();
-
-    // Navegación sencilla: se selecciona el contenido según currentIndex.
-    switch (currentIndex) {
-      // ---------------------------------------------------------------------
-      // PANTALLA DE INICIO
-      // ---------------------------------------------------------------------
-      case 0:
-        pageTitle = 'Inicio';
-        pageContent = ListView(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-          children: [
-            const Text(
-              'Hola, bienvenido',
-              style: TextStyle(
-                fontSize: 26,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF25243A),
-              ),
-            ),
-            const SizedBox(height: 6),
-            const Text(
-              'Descubre productos para tu día a día.',
-              style: TextStyle(fontSize: 15, color: Color(0xFF77768A)),
-            ),
-            const SizedBox(height: 20),
-
-            // Banner principal.
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: const Color(0xFFE9E8FF),
-                borderRadius: BorderRadius.circular(22),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'La tecnología que\nva contigo',
-                    style: TextStyle(
-                      fontSize: 23,
-                      height: 1.15,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF25243A),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Encuentra tus próximos productos favoritos.',
-                    style: TextStyle(fontSize: 14, color: Color(0xFF65647A)),
-                  ),
-                  const SizedBox(height: 16),
-                  FilledButton.icon(
-                    onPressed: () => setState(() => currentIndex = 1),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF5146D8),
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 18,
-                        vertical: 14,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    icon: const Icon(Icons.storefront_outlined),
-                    label: const Text(
-                      'Explorar catálogo',
-                      style: TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 26),
-
-            // Encabezado de sección.
-            SectionTitle(
-              currentIndex: currentIndex,
-              changeIndex: () => setState(() => currentIndex = 1), 
-              productos: products, 
-              productosFav: favoriteProducts,
-              
-            ),
-
-            const SizedBox(height: 8),
-
-            // Tarjetas de productos destacados.
-            ...products.take(2).map((product) {
-              final isFavorite = favoriteIds.contains(product.id);
-
-                return CardWidget(
-                isFavorite: isFavorite, 
-                product: product,
-                onFav: () => toggleFavorite(product.id)
-                );
-              }),
-          ],
-        );
-        break;
-
-      // ---------------------------------------------------------------------
-      // PANTALLA DE CATÁLOGO
-      // ---------------------------------------------------------------------
-      case 1:
-        pageTitle = 'Catálogo';
-        pageContent = ListView(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-          children: [
-            const Text(
-              'Todos los productos',
-              style: TextStyle(
-                fontSize: 25,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF25243A),
-              ),
-            ),
-            const SizedBox(height: 6),
-            const Text(
-              'Encuentra el producto que mejor se adapta a ti.',
-              style: TextStyle(fontSize: 14, color: Color(0xFF77768A)),
-            ),
-            const SizedBox(height: 16),
-            FilledButton.icon(
-              onPressed: () => setState(() => currentIndex = 2),
-              style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFF5146D8),
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 14,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-              icon: const Icon(Icons.favorite_border_rounded),
-              label: const Text(
-                'Ver mis favoritos',
-                style: TextStyle(fontWeight: FontWeight.w600),
-              ),
-            ),
-            const SizedBox(height: 22),
-
-            // Encabezado de sección.
-            SectionTitle(
-              currentIndex: currentIndex,
-              productos: products, 
-              productosFav: favoriteProducts,
-            ),
-
-
-            const SizedBox(height: 10),
-
-            // Tarjetas de todos los productos.
-              ...products.map((product) {
-                final isFavorite = favoriteIds.contains(product.id);
-
-                return CardWidget(
-                isFavorite: isFavorite, 
-                product: product,
-                onFav: () => toggleFavorite(product.id)
-                );
-              }),
-          ],
-        );
-        break;
-
-      // ---------------------------------------------------------------------
-      // PANTALLA DE FAVORITOS
-      // ---------------------------------------------------------------------
-      case 2:
-        pageTitle = 'Favoritos';
-        pageContent = ListView(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-          children: [
-            const Text(
-              'Tus favoritos',
-              style: TextStyle(
-                fontSize: 25,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF25243A),
-              ),
-            ),
-            const SizedBox(height: 6),
-            const Text(
-              'Aquí encontrarás los productos que has guardado.',
-              style: TextStyle(fontSize: 14, color: Color(0xFF77768A)),
-            ),
-            const SizedBox(height: 22),
-
-              // Encabezado de sección.
-            SectionTitle(
-              currentIndex: currentIndex,
-              changeIndex: () => setState(() => currentIndex = 1), 
-              productos: products, 
-              productosFav: favoriteProducts, 
-            ),
-
-              const SizedBox(height: 10),
-
-              // Tarjetas de los productos favoritos.
-              ...favoriteProducts.map((product) {
-                return CardWidget(
-                isFavorite: true, 
-                product: product,
-                onFav: () => toggleFavorite(product.id)
-                );
-              }),
-            ],
-        );
-        break;
-
-      default:
-        pageTitle = 'Inicio';
-        pageContent = const Center(
-          child: Text('No se ha encontrado la pantalla.'),
-        );
-    }
+    final Widget currentScreen = switch (currentIndex) {
+      0 => HomeScreen(
+        products: products,
+        favoriteIds: favoriteIds,
+        onFavoriteToggle: toggleFavorite,
+        onViewAll: () => changeScreen(1),
+      ),
+      1 => ProductsScreen(
+        products: products,
+        favoriteIds: favoriteIds,
+        onFavoriteToggle: toggleFavorite,
+        onViewFavorites: () => changeScreen(2),
+      ),
+      2 => FavoritesScreen(
+        products: favoriteProducts,
+        favoriteIds: favoriteIds,
+        onFavoriteToggle: toggleFavorite,
+        onBrowseCatalog: () => changeScreen(1),
+      ),
+      _ => const Center(child: Text('No se ha encontrado la pantalla.')),
+    };
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          pageTitle,
+          SectionTitle.titles[currentIndex],
           style: const TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
@@ -292,14 +95,10 @@ class _StoreAppState extends State<StoreApp> {
         backgroundColor: const Color(0xFFF5F5FA),
         elevation: 0,
       ),
-      body: pageContent,
+      body: currentScreen,
       bottomNavigationBar: NavigationBar(
         selectedIndex: currentIndex,
-        onDestinationSelected: (int index) {
-          setState(() {
-            currentIndex = index;
-          });
-        },
+        onDestinationSelected: changeScreen,
         backgroundColor: Colors.white,
         indicatorColor: const Color(0xFFE9E8FF),
         destinations: const [
@@ -323,4 +122,3 @@ class _StoreAppState extends State<StoreApp> {
     );
   }
 }
-

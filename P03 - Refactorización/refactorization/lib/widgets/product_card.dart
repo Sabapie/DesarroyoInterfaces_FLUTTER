@@ -1,17 +1,17 @@
-
 import 'package:flutter/material.dart';
+import 'package:refactorization/models/product.dart';
 
 class CardWidget extends StatelessWidget {
-  const new({
+  const CardWidget({
     super.key,
     required this.isFavorite,
     required this.product,
-    required this.onFav,
+    required this.onFavoriteToggle,
   });
 
   final bool isFavorite;
-  final dynamic product;
-  final VoidCallback onFav;
+  final Product product;
+  final VoidCallback onFavoriteToggle;
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +47,7 @@ class CardWidget extends StatelessWidget {
           ),
         ),
         subtitle: Text(
-          '${product.category} · ${product.description}\n€${(product.price).toStringAsFixed(2)}',
+          '${product.category} · ${product.description}\n€${product.price.toStringAsFixed(2)}',
           maxLines: 3,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
@@ -57,11 +57,9 @@ class CardWidget extends StatelessWidget {
           ),
         ),
         trailing: IconButton(
-          onPressed: onFav,
+          onPressed: onFavoriteToggle,
           icon: Icon(
-            isFavorite
-                ? Icons.favorite_rounded
-                : Icons.favorite_border_rounded,
+            isFavorite ? Icons.favorite_rounded : Icons.favorite_border_rounded,
             color: isFavorite
                 ? const Color(0xFFE45172)
                 : const Color(0xFF9291A2),

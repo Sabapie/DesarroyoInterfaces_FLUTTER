@@ -39,4 +39,5 @@ class SampleProducts {
       'color': const Color(0xFFFCE4EC),
     },
   ];
+  
 }

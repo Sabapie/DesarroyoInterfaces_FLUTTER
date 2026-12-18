@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:refactorization/widgets/section_title.dart';
 
 void main() {
   runApp(const MyApp());
@@ -57,6 +58,8 @@ class _StoreAppState extends State<StoreApp> {
     final favoriteProducts = products
         .where((product) => favoriteIds.contains(product['id']))
         .toList();
+
+
 
     // Navegación sencilla: se selecciona el contenido según currentIndex.
     switch (currentIndex) {
@@ -133,29 +136,11 @@ class _StoreAppState extends State<StoreApp> {
             const SizedBox(height: 26),
 
             // Encabezado de sección.
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  'Productos destacados',
-                  style: TextStyle(
-                    fontSize: 19,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF25243A),
-                  ),
-                ),
-                TextButton(
-                  onPressed: () => setState(() => currentIndex = 1),
-                  child: const Text(
-                    'Ver todos',
-                    style: TextStyle(
-                      color: Color(0xFF5146D8),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
+            SectionTitle(
+              currentIndex: currentIndex,
+              changeIndex: () => setState(() => currentIndex = 1),
             ),
+
             const SizedBox(height: 8),
 
             // Tarjetas de productos destacados.
@@ -263,26 +248,13 @@ class _StoreAppState extends State<StoreApp> {
               ),
             ),
             const SizedBox(height: 22),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  'Catálogo completo',
-                  style: TextStyle(
-                    fontSize: 19,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF25243A),
-                  ),
-                ),
-                Text(
-                  '${products.length} productos',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: Color(0xFF858397),
-                  ),
-                ),
-              ],
+
+            // Encabezado de sección.
+            SectionTitle(
+              currentIndex: currentIndex,
+              changeIndex: () => setState(() => currentIndex = 1),
             ),
+
             const SizedBox(height: 10),
 
             // Tarjetas de todos los productos.
@@ -424,26 +396,13 @@ class _StoreAppState extends State<StoreApp> {
                 ),
               )
             else ...[
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text(
-                    'Productos guardados',
-                    style: TextStyle(
-                      fontSize: 19,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF25243A),
-                    ),
-                  ),
-                  Text(
-                    '${favoriteProducts.length} productos',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: Color(0xFF858397),
-                    ),
-                  ),
-                ],
-              ),
+              
+            // Encabezado de sección.
+            SectionTitle(
+              currentIndex: currentIndex,
+              changeIndex: () => setState(() => currentIndex = 1),
+            ),
+
               const SizedBox(height: 10),
 
               // Tarjetas de los productos favoritos.
@@ -561,3 +520,4 @@ class _StoreAppState extends State<StoreApp> {
     );
   }
 }
+
